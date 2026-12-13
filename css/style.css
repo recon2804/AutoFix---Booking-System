@@ -1,0 +1,307 @@
+:root {
+    --Primary-color: #142235;
+    --Accent-color: #EA580C;
+    --Background-color: #F5F7FA;
+    --Surface-color: #fff;
+    --Text-mutted: #64748B;
+    --Border-color: #E2E8F0;
+    --Success-color: #15803D;
+    --Error-color:#DC2626;
+    --Selected-color: #FFF7ED;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--Background-color);
+    max-width: 1440px;
+}
+
+/* Company header section */
+header {
+    background-color: var(--Primary-color);
+}
+
+.company-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.company-header-id {
+    padding: 8px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+#logo {
+    width: 1em; 
+    height: 1em; 
+    color: #fb923c; 
+    font-size: 20px;
+    fill: currentColor;
+}
+
+header h3 {
+    color: var(--Surface-color);
+}
+
+.company-header-action-button {
+    padding: 8px;
+    border: none;
+    outline: none;
+    background-color: var(--Primary-color);
+    color: var(--Surface-color);
+}
+
+#cellphone-icon {
+    width: 1em; 
+    height: 1em; 
+    fill: currentColor;
+    color: var(--Surface-color);
+    font-size: 14px;
+}
+
+.bread-crumb-nav {
+    color: var(--Text-mutted);
+    padding: 16px;
+}
+
+.bread-crumb-nav h1 {
+    color: #000 ;
+    margin: 8px 0;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 65% 35%;
+}
+
+
+/* Card section */
+.action-card, .summarize-card {
+    border: 2px solid var(--Border-color);
+    background-color: var(--Surface-color);
+    margin: 16px;
+    border-radius: 8px;
+    width: 95%;
+}
+
+.action-card-header {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+}
+
+.action-card-header p {
+    padding: 8px;
+    margin: 8px;
+    border-radius: 8px;
+    background-color: var(--Selected-color);
+    color: var(--Accent-color);
+    font-weight: 700;
+}
+
+.action-card-checkbox {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    color: rgb(148, 163, 184); 
+    font-size: 16px;
+}
+
+.action-card-buttons {
+    display: flex;
+    flex-direction: column;
+    margin: 8px 16px;
+    border: 2px solid var(--Border-color);
+    background-color: var(--Surface-color);
+    border-radius: 8px;
+    cursor: pointer;
+    width: 95%;
+}
+
+.action-card-button-container {
+    display: flex;
+    gap: 16px;
+    padding: 8px;
+    align-items: center;
+}
+
+.action-card-button-container p {
+    text-align: left;
+    margin: 8px;
+}
+
+.action-card-button-container > :nth-child(3) {
+    margin-left: auto
+}
+
+.is-selected-service {
+    border: 2px solid var(--Accent-color);
+    background-color: var(--Selected-color) ;
+}
+
+.service-type > :nth-child(2) {
+    color: var(--Text-mutted);
+}
+
+.form-error {
+    color: red; 
+    display: none;
+}
+
+.form-errors {
+    color: red; 
+}
+
+/* Vehicle info sectiom */
+.vehicle-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+}
+
+.vehicle-info-form select, input {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--Border-color);
+    outline: none;
+    color: var(--Text-mutted); 
+    width: 100%;;
+}
+
+label {
+    color: var(--Text-mutted);
+    font-weight: 700;
+}
+
+/* Date of visit section */
+.avaiable-times-container {
+    display: grid;
+    grid-template-columns: repeat(3, 2fr) ;
+    column-gap: 8px;
+    row-gap: 8px;
+    margin: 16px;
+}
+
+.time-slot {
+    display: contents;
+}
+
+.time-slot-exact {
+    padding: 8px 16px;
+    border: 2px solid var(--Border-color);
+    background-color: var(--Background-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.time-slot-exact :disabled {
+    cursor:not-allowed;
+}
+
+.is-selected-time {
+    border: 2px solid var(--Accent-color);
+    background-color: var(--Selected-color);
+    color: var(--Accent-color);
+}
+
+.checkbox {
+    margin: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 2px solid var(--Border-color);
+    background-color: var(--Background-color);
+}
+
+/*Order summ card */
+.summarize-card h3 {
+    padding: 16px;
+}
+
+.summarize-card p {
+    padding: 8px 16px;
+}
+
+.reservation-info {
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+}
+
+hr {
+    width: 90%;
+    height: 1px;
+    background-color: var(--Border-color);
+    justify-self: center;
+    border: none;
+}
+
+.service-duration-container, .summup-date-container  {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+}
+
+#service-duration-time, #service-date {
+    margin-left: auto;
+}
+
+.time-date-details {
+    display: flex;
+}
+
+.primary-button {
+    padding: 8px 16px;
+    color: var(--Surface-color);
+    background-color: var(--Accent-color);
+    border: none;
+    border-radius: 8px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+#confirmation-button, #new-reservation {
+    width: stretch;
+}
+
+#reservation-confirmed {
+    background:#fff; 
+    padding:20px; 
+    max-width:400px; 
+    margin:100px auto;
+}
+
+#popup-window-section {
+    display:none; 
+    position:fixed; 
+    inset:0; 
+    background:rgba(0,0,0,.5);
+}
+
+.recap-table {
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Footer section */
+footer{
+    background-color: var(--Primary-color);
+}
+
+footer p {
+    color: var(--Surface-color);
+    text-align: center;
+    padding: 8px;
+}
+
