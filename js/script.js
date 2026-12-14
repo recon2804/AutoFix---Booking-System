@@ -5,6 +5,9 @@ const serviceContainer = document.querySelector("#services-container")
 const timeDuration = document.querySelectorAll(".time-duration")
 
 const serviceItems = document.getElementById("service-summarize-items")
+const serviceInfo = document.getElementById("service-info-paragraph")
+
+const timeSlotsContainer = document.querySelector(".avaiable-times-container")
 
 /* Form */
 const carManufacturerForm = document.getElementById("manufacturer")
@@ -60,7 +63,6 @@ gdprButton.addEventListener("click", () => {
     gdprButton.dataset.status = isChecked ? "unchecked" : "checked";
 });
 
-
 /* Service selector active service*/
 servicesSelectorAll.forEach( (oneButton) =>{
     oneButton.addEventListener("click",(event) => {
@@ -69,6 +71,7 @@ servicesSelectorAll.forEach( (oneButton) =>{
         const data = event.currentTarget.dataset
 
         if(oneButton.classList.contains("is-selected-service")) {
+            serviceInfo.style.display = "none"
             const serviceItemParagraph = document.createElement("p")
             serviceItemParagraph.textContent = data.service
 
@@ -78,6 +81,8 @@ servicesSelectorAll.forEach( (oneButton) =>{
             serviceDuration.textContent = finalDurationTime += Number(data.time)
 
             serviceItems.appendChild(serviceItemParagraph)
+
+            return finalDurationTime
     } else {
         orderPrice.textContent = finallOrderPrice -= Number(data.price)
         serviceDuration.textContent = finalDurationTime -= Number(data.time)
@@ -88,19 +93,56 @@ servicesSelectorAll.forEach( (oneButton) =>{
     }
 }  
     })
+    
 })
 
 /*Time selector active */
-selectedTimeExact.forEach( (timeSlot) => {
+timeSlotsContainer.addEventListener("click",(e) => {
+    const selectedSlot = e.target.closest(".time-slot-exact")
+
+    const timeHandler = Number(selectedSlot.dataset.time.slice(0,2))
+        console.log(timeHandler)
+
+        if(timeHandler + (finalDurationTime / 60) >= 16) {
+        console.log("nedostatek času pro servis, zvolte jiný čas, nebo odebrte služby")
+        console.log(timeHandler + (finalDurationTime / 60))
+       }
+
+    if(!selectedSlot || selectedSlot.disabled) return
+
+    const activeSlot = timeSlotsContainer.querySelector(".is-selected-time")
+    if(activeSlot) {
+        activeSlot.classList.remove("is-selected-time")
+    }
+
+    selectedSlot.classList.add("is-selected-time")
+})
+
+
+
+/*selectedTimeExact.forEach( (timeSlot) => {
     timeSlot.addEventListener("click", (event) => {
-        timeSlot.classList.toggle("is-selected-time")
+        const activeSlot = timeSlot.querySelector(".is-selected-time")
+        if(activeSlot) {
+            activeSlot.classList.remove((".is-selected-time"))
+        }
+
+        timeSlot.classList.add("is-selected-time")
+
+        const timeHandler = Number(timeSlot.dataset.time.slice(0,2))
+        console.log(timeHandler)
+
+
+       if(timeHandler + (finalDurationTime / 60) >= 16) {
+        console.log("nedostatek času pro servis, zvolte jiný čas, nebo odebrte služby")
+        console.log(timeHandler + (finalDurationTime / 60))
+       }
 
         const selectedTime = event.currentTarget.dataset
-
         orderTime.textContent = selectedTime.time
 
     })
-})
+})*/
 
 /* Date select */
 serviceDateForm.addEventListener("change", (event) => {
@@ -186,13 +228,13 @@ orderConfirm.addEventListener("click", () => {
     if (isValid) {
         modalWindow.style.display = "block"
 
-        customerNameModal.textContent = customerName.textContent
+        customerName.textContent = customerNameForm.textContent
         orderDateModal.textContent = orderDate.textContent
         orderTimeModal.textContent = orderTime.textContent
         orderPriceModal.textContent = `${orderPrice.textContent} Kč`
         vehicleInfoManufacturer.textContent = `${carManufacturerForm.value}`
         vehicleInfoModel.textContent = `${carModelForm.value}`
-        vehicleRegister.textContent = `${registerPlateForm.value}`
+        vehicleRegister.textContent = `${registerPlateForm.value.toUpperCase()}`
         serviceDurationModal.textContent = `${finalDurationTime} min`
     }
 })

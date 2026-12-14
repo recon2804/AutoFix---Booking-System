@@ -380,7 +380,7 @@
             </div>
 
             <div class="time-slot" >
-                <button class="time-slot-exact" type="button" disabled>10:00</button>
+                <button class="time-slot-exact" type="button" data-time="10:00" disabled>10:00</button>
             </div>
 
             <div class="time-slot">
@@ -478,6 +478,9 @@
         <hr>
 
         <div id="services-summarize">
+            <p id="service-info-paragraph">
+                Zatím nebyla vybrána žádná služba
+            </p>
             <p id="service-summarize-items">
                 
             </p>
@@ -522,7 +525,7 @@
 
             <div class="time-date-details">
                 <p id="service-date">
-
+                    Nevybrán
                 </p>
 
                 <p id="service-date-time">
@@ -541,7 +544,7 @@
         </p>
 
         <p>
-           0 <span id="order-suggested-price"></span> Kč
+            <span id="order-suggested-price">0</span> Kč
         </p>
 
         <p>
@@ -593,7 +596,7 @@
                 </h2>
 
                 <p>
-                    Děkujeme <span id="customer-name">Jan Novák</span>
+                    Děkujeme <span id="customer-name"></span>
                 </p>
 
                 <div>
