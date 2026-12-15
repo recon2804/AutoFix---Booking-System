@@ -84,7 +84,7 @@ main {
 
 
 /* Card section */
-.action-card, .summarize-card {
+.action-card {
     border: 2px solid var(--Border-color);
     background-color: var(--Surface-color);
     margin: 16px;
@@ -110,7 +110,7 @@ main {
 
 .one-service-card {
     display: grid;
-    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-columns: 1fr 9fr 1fr;
     border: 2px solid var(--Border-color);
     background-color: var(--Surface-color);
     border-radius: 8px;
@@ -126,7 +126,16 @@ main {
 .action-card-button-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.action-card-button-container p {
+    align-items: flex-start;
+}
+
+.action-card-button-container :nth-child(2) {
+    color: var(--Text-mutted);
 }
 
 .is-selected-service {
@@ -210,6 +219,16 @@ label {
 }
 
 /*Order summ card */
+.summarize-card {
+    position: sticky;
+    border: 2px solid var(--Border-color);
+    background-color: var(--Surface-color);
+    margin: 16px;
+    border-radius: 8px;
+    width: 95%;
+}
+
+
 .summarize-card h3 {
     padding: 16px;
 }
