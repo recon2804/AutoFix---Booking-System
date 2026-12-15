@@ -108,39 +108,25 @@ main {
     font-weight: 700;
 }
 
-.action-card-checkbox {
-    width: 1em;
-    height: 1em;
-    fill: currentColor;
-    color: rgb(148, 163, 184); 
-    font-size: 16px;
-}
-
-.action-card-buttons {
-    display: flex;
-    flex-direction: column;
-    margin: 8px 16px;
+.one-service-card {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
     border: 2px solid var(--Border-color);
     background-color: var(--Surface-color);
     border-radius: 8px;
+    padding: 8px;
+    margin: 16px;
     cursor: pointer;
-    width: 95%;
+}
+
+.one-service-card input {
+    width: 20px;
 }
 
 .action-card-button-container {
     display: flex;
-    gap: 16px;
-    padding: 8px;
+    flex-direction: column;
     align-items: center;
-}
-
-.action-card-button-container p {
-    text-align: left;
-    margin: 8px;
-}
-
-.action-card-button-container > :nth-child(3) {
-    margin-left: auto
 }
 
 .is-selected-service {

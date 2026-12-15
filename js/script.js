@@ -173,7 +173,10 @@ orderConfirm.addEventListener("click", () => {
         return
     }
 
-    if(carModelForm.value.length === 0 || carModelForm.length > 51) {
+    const carModelTextLength = carModelForm.value.trim().length
+
+
+    if(carModelTextLength === 0 || carModelTextLength > 51) {
         isValid = false;
         carModelError.textContent = "Nepovolený počet znaků 1-50"
         return
