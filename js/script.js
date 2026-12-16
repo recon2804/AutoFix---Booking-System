@@ -4,6 +4,8 @@ const timeDuration = document.querySelectorAll(".time-duration")
 const serviceItems = document.getElementById("services-summarize")
 
 const timeSlotsContainer = document.querySelector(".avaiable-times-container")
+const serviceDateSummary = document.getElementById("service-date-summary");
+
 
 /* Form */
 const carManufacturerForm = document.getElementById("manufacturer")
