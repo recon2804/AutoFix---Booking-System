@@ -229,6 +229,7 @@ label {
 /*Order summ card */
 .summarize-card {
     position: sticky;
+    top: 20PX;
     border: 2px solid var(--Border-color);
     background-color: var(--Surface-color);
     margin: 16px;

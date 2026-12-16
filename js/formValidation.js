@@ -1,44 +1,70 @@
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRegex = /^\+?[0-9\s]{9,15}$/;
+const plateRegex = /^[A-Z0-9]{5,8}$/;
 
-// Dnešní datum ve formátu YYYY-MM-DD (použijeme pro omezení kalendáře i pro validaci)
 const today = new Date();
 const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-// Zašedne minulé dny přímo v kalendáři při načtení stránky
 serviceDateForm.min = todayString;
 
-gdprButton.addEventListener("click", () => {
-    const isChecked = gdprButton.dataset.status === "checked";
-    gdprButton.dataset.status = isChecked ? "unchecked" : "checked";
+registerPlateForm.addEventListener("input", () => {
+    registerPlateForm.value = registerPlateForm.value.toUpperCase();
 });
+
+const validateDate = () => {
+    const reservationDate = serviceDateForm.value;
+
+    if (reservationDate === "") {
+        dateError.textContent = "Vyberte prosím datum rezervace";
+        serviceDateSummary.textContent = "nevybrán";
+        return false;
+    }
+
+    if (reservationDate < todayString) {
+        dateError.textContent = "Nelze vybrat datum v minulosti";
+        serviceDateSummary.textContent = "nevybrán";
+        return false;
+    }
+
+    const selectedDay = new Date(reservationDate).getDay();
+    if (selectedDay === 0 || selectedDay === 6) {
+        dateError.textContent = "O víkendu máme zavřeno, vyberte prosím pracovní den";
+        serviceDateSummary.textContent = "nevybrán";
+        return false;
+    }
+
+    dateError.textContent = "";
+    const [year, month, day] = reservationDate.split("-");
+    const formattedDate = `${Number(day)}. ${Number(month)}. ${year}`;
+    serviceDateSummary.textContent = formattedDate;
+    orderDateModal.textContent = formattedDate;
+    return true;
+};
+
+serviceDateForm.addEventListener("change", validateDate);
 
 const validateForm = () => {
     const manufacturer = carManufacturerForm.value.trim();
     const carModel = carModelForm.value.trim();
-    const registerPlate = registerPlateForm.value.trim();
+    const registerPlate = registerPlateForm.value.trim().toUpperCase();
     const customerName = customerNameForm.value.trim();
     const customerEmail = customerEmailForm.value.trim();
     const customerPhone = customerPhoneForm.value.trim();
     const noteText = noteForService.value.trim(); 
     const reservationDate = serviceDateForm.value;
-    const isChecked = gdprButton.dataset.status === "checked";
 
     let isValid = true;
 
-    if (reservationDate === "") {
-        dateError.textContent = "Vyberte prosím datum rezervace";
-        isValid = false;
-    } else if (reservationDate < todayString) {
-        dateError.textContent = "Nelze vybrat datum v minulosti";
+     if (selectedServices.length === 0) {
+        serviceError.textContent = "Zatím nebyla vybrána žádná služba";
         isValid = false;
     } else {
-        const selectedDay = new Date(reservationDate).getDay();
-        if (selectedDay === 0 || selectedDay === 6) {
-            dateError.textContent = "O víkendu máme zavřeno, vyberte prosím pracovní den";
-            isValid = false;
-        } else {
-            dateError.textContent = "";
-        }
+        serviceError.textContent = "";
+    }
+
+    // Zavolání samostatné validace data
+    if (!validateDate()) {
+        isValid = false;
     }
 
     if (manufacturer === "" || manufacturer === "Vyberte ze seznamu") {
@@ -57,15 +83,15 @@ const validateForm = () => {
         vehicleInfoModel.textContent = carModel;
     }
 
-    if (registerPlate.length === 0 || registerPlate.length > 8) {
-        registerPlateError.textContent = "Prosím vyplňte vaši SPZ (max 8 znaků)";
+    if (!plateRegex.test(registerPlate)) {
+        registerPlateError.textContent = "Zadejte platnou SPZ (5–8 znaků, pouze velká písmena a číslice bez mezer)";
         isValid = false;
     } else {
         registerPlateError.textContent = "";
         vehicleRegister.textContent = registerPlate;
     }
 
-    if (customerName.length < 2) {
+    if (customerName.length < 2 || customerName.length > 100) {
         nameError.textContent = "Prosím vyplňte své jméno a příjmení";
         isValid = false;
     } else {
@@ -82,39 +108,27 @@ const validateForm = () => {
         emailError.textContent = "";
     }
 
-    if (customerPhone.length < 9) {
-        phoneError.textContent = "Prosím vyplňte váš telefon (min. 9 znaků)";
+    const cleanPhone = customerPhone.replace(/\s+/g, "");
+    if (!phoneRegex.test(customerPhone) || cleanPhone.length < 9) {
+        phoneError.textContent = "Zadejte platné telefonní číslo (pouze číslice, min. 9 znaků)";
         isValid = false;
     } else {
         phoneError.textContent = "";
     }
 
-    if (!isChecked) {
+    if (noteText.length > 500) {
+        noteError.textContent = "Poznámka nesmí překročit 500 znaků.";
+        isValid = false;
+    } else {
+        noteError.textContent = "";
+    }
+
+    // Kontrola přímo přes vlastnost .checked
+    if (!gdprButton.checked) {
         gdprError.textContent = "Prosím potvrďte seznámení se se souhlasem GDPR";
         isValid = false;
     } else {
         gdprError.textContent = "";
-    }
-
-    if (reservationDate === "") {
-        dateError.textContent = "Vyberte prosím datum rezervace";
-        serviceDateSummary.textContent = "nevybrán";
-        isValid = false;
-    } else if (reservationDate < todayString) {
-        dateError.textContent = "Nelze vybrat datum v minulosti";
-        serviceDateSummary.textContent = "nevybrán";
-        isValid = false;
-    } else {
-        const selectedDay = new Date(reservationDate).getDay();
-        if (selectedDay === 0 || selectedDay === 6) {
-            dateError.textContent = "O víkendu máme zavřeno, vyberte prosím pracovní den";
-            serviceDateSummary.textContent = "nevybrán";
-            isValid = false;
-        } else {
-            dateError.textContent = "";
-            const [year, month, day] = reservationDate.split("-");
-            serviceDateSummary.textContent = `${Number(day)}. ${Number(month)}. ${year}`;
-        }
     }
 
     return isValid;
@@ -138,7 +152,6 @@ createNewReservation.addEventListener("click", () => {
 serviceDateForm.addEventListener("change", () => {
     const val = serviceDateForm.value;
     if (val) {
-    
         const [year, month, day] = val.split("-");
         serviceDateSummary.textContent = `${Number(day)}. ${Number(month)}. ${year}`;
         orderDateModal.textContent = `${Number(day)}. ${Number(month)}. ${year}`;

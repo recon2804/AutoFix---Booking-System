@@ -6,6 +6,8 @@ const serviceItems = document.getElementById("services-summarize")
 const timeSlotsContainer = document.querySelector(".avaiable-times-container")
 const serviceDateSummary = document.getElementById("service-date-summary");
 
+const reservationNumber = document.getElementById("reservation-number");
+
 
 /* Form */
 const carManufacturerForm = document.getElementById("manufacturer")
@@ -56,3 +58,21 @@ const emailError =  document.getElementById("email-error")
 const phoneError =  document.getElementById("phone-error")
 const noteError = document.getElementById("note-error")
 const gdprError =  document.getElementById("gdpr-error")
+
+const generateReservationNumber = () => {
+    const currentYear = new Date().getFullYear();
+    const randomDigits = Math.floor(100 + Math.random() * 900); 
+    return `AF-${currentYear}-${randomDigits}`;
+};
+
+orderConfirm.addEventListener("click", (e) => {
+    e.preventDefault();
+    
+    if (validateForm()) {
+        reservationNumber.textContent = generateReservationNumber();
+        modalWindow.showModal();
+        sumbitButtonError.textContent = "";
+    } else {
+        sumbitButtonError.textContent = "Vyplňte prosím všechna povinná pole";
+    }
+});

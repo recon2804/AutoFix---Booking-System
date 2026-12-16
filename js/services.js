@@ -2,7 +2,7 @@ const servicesData = [
     { id: 1, serviceName: "Výměna oleje", serviceDescribe: "Olej a olejový filtr", serviceDuration: 45, servicePrice: 1490},
     { id: 2, serviceName: "Diagnostika vozidla", serviceDescribe: "Kontrola řídících jednotek", serviceDuration: 30, servicePrice: 890},
     { id: 3, serviceName: "Přezutí pneumatik", serviceDescribe: "Kompletní sada 4 kol", serviceDuration: 45, servicePrice: 1190},
-    { id: 4, serviceName: "Kontrola brzd", serviceDescribe: "Kontrola brzdového systému", serviceDuration: 45, servicePrice: 690},
+    { id: 4, serviceName: "Kontrola brzd", serviceDescribe: "Kontrola brzdového systému", serviceDuration: 30, servicePrice: 690},
 ]
 
 /* Selected services */
@@ -15,7 +15,7 @@ const updateSummary = () => {
     serviceItems.innerHTML = "";
 
     if (selectedServices.length === 0) {
-        selectedServiceInfo.textContent = "Zatím nebyla vybrána žádná služba"
+        serviceError.textContent = "Zatím nebyla vybrána žádná služba"
         serviceDuration.textContent = 0
         serviceDurationModal.textContent = 0
         orderPrice.textContent = 0
