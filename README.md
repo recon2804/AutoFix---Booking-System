@@ -1,32 +1,40 @@
-## AutFix---Booking-System
+# AutoFix – Booking System
 
-Tento web je součástí projektu simulujícího IT firmu, která tvoří aplikace, weby, systémy... 
-Jedná se o druhý tiket s jednoduchým registračním systémem pro fiktivní firmu AutoFix
+Tento web je součástí projektu simulujícího IT firmu, která tvoří aplikace, weby a informační systémy. Jedná se o druhý tiket s jednoduchým rezervačním systémem pro fiktivní autoservis **AutoFix**.
 
 ## Funkce
-- Interaktivní výběr služeb
-- Dynamické vykreslování ceny a časové náročnosti
-- Responzivní rozložení s breakpointem 768px
-- Validace dat z polí formuláře
-- PopUp okno s rekapitulací objednávky - bez uložení do DB ani LS, pouze frontend
+- Interaktivní výběr servisních úkonů
+- Dynamický výpočet celkové ceny a časové náročnosti
+- Dynamická dostupnost časových slotů podle délky vybraných služeb a zvoleného data
+- Validace všech polí formuláře v reálném čase i při odeslání
+- Rekapitulace objednávky v modálním okně s generováním čísla rezervace
+- Responzivní rozložení (breakpoint `768px`)
 
 ## Použité technologie
 - HTML5
 - CSS3
-- Vanilla JavScript ES6+
+- Vanilla JavaScript (ES6+)
 
 ## Jak projekt spustit
-1. Naklonujte repozitář: https://github.com/recon2804/AutoFix---Booking-System
-2. Otevřete soubor index.html v prohlížeči / přes Live Server ve VS code
+1. Naklonujte repozitář:
+   ```bash
+   git clone https://github.com
+   ```
+2. Otevřete soubor `index.html` v prohlížeči nebo spusťte přes rozšíření **Live Server** ve VS Code.
 
 ## Struktura projektu
-```|--assets/
-   |    |__images/
-   |-- index.html
-   |--css/
-   |   |__style.css
-   |--js/
-   |   |__javascript/
+```text
+├── assets/
+│   └── icons/
+├── css/
+│   └── style.css
+├── js/
+│   ├── services.js
+│   ├── avaiableTimes.js
+│   └── formValidation.js
+├── index.html
+└── README.md
+```
 
-  ## Autor
-  -**David Kalny**- [GitHub](https://github.com/recon2804/)
+## Autor
+- **David Kalny** – [GitHub](https://github.com/recon2804/)
