@@ -8,23 +8,63 @@ const serviceTimeSlots = [
     { id: 7, time: "15:00", value: 15, type: "enabled" },
 ];
 
-let selectedTimeSlot = null; 
+let selectedTimeSlot = null;
+
+const getTotalDuration = () => {
+    return selectedServices.reduce(
+        (sum, service) => sum + service.serviceDuration,
+        0
+    );
+};
+
+const getTodayDateString = () => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
 
 const renderTimeSlots = () => {
     timeSlotsContainer.innerHTML = "";
 
+    const totalDuration = getTotalDuration();
+    const selectedDate = serviceDateForm.value;
+    const isToday = selectedDate === getTodayDateString();
+
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
     serviceTimeSlots.forEach((slot) => {
         const timeSlotButton = document.createElement("button");
         timeSlotButton.type = "button";
-        timeSlotButton.textContent = slot.time;
         timeSlotButton.classList.add("time-slot-exact");
-        
         timeSlotButton.dataset.id = slot.id;
 
-        if (slot.type === "disabled") {
+        const slotStartMinutes = slot.value * 60;
+        const endTime = slotStartMinutes + totalDuration;
+        const isOccupied = slot.type === "disabled";
+        const exceedsOpeningHours = endTime > 16 * 60;
+        const isPastTime = isToday && slotStartMinutes <= currentMinutes;
+
+        if (isOccupied) {
             timeSlotButton.disabled = true;
-            timeSlotButton.classList.add("is-disabled-time"); 
+            timeSlotButton.classList.add("is-disabled-time");
+        } else if (exceedsOpeningHours || isPastTime) {
+            timeSlotButton.disabled = true;
+            timeSlotButton.classList.add("is-disabled-time");
+        } else {
+            if (selectedTimeSlot && selectedTimeSlot.id === slot.id) {
+                timeSlotButton.classList.add("is-selected-time");
+            }
         }
+
+        if (timeSlotButton.disabled && selectedTimeSlot && selectedTimeSlot.id === slot.id) {
+            selectedTimeSlot = null;
+            orderTime.textContent = "nevybrán";
+            orderTimeModal.textContent = "nevybrán";
+        }
+
+        timeSlotButton.innerHTML = `
+            <span class="slot-time">${slot.time}</span>
+        `;
 
         timeSlotsContainer.appendChild(timeSlotButton);
     });
@@ -45,9 +85,12 @@ timeSlotsContainer.addEventListener("click", (e) => {
     const slotId = Number(selectedButton.dataset.id);
     selectedTimeSlot = serviceTimeSlots.find((slot) => slot.id === slotId);
 
-    console.log(orderTime)
     orderTime.textContent = selectedTimeSlot.time;
-    orderTimeModal.textContent = selectedTimeSlot.time
+    orderTimeModal.textContent = selectedTimeSlot.time;
+});
+
+serviceDateForm.addEventListener("change", () => {
+    renderTimeSlots();
 });
 
 renderTimeSlots();
