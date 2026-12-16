@@ -45,7 +45,9 @@ timeSlotsContainer.addEventListener("click", (e) => {
     const slotId = Number(selectedButton.dataset.id);
     selectedTimeSlot = serviceTimeSlots.find((slot) => slot.id === slotId);
 
+    console.log(orderTime)
     orderTime.textContent = selectedTimeSlot.time;
+    orderTimeModal.textContent = selectedTimeSlot.time
 });
 
 renderTimeSlots();

@@ -49,7 +49,7 @@
         <div class="company-header-action-buttons">
             <button class="company-header-action-button" aria-label="Link to services" type="button">Služby</button>
             <button class="company-header-action-button" aria-label="Link to contacts"type="button">Kontakt</button>
-            <button class="company-header-action-button" aira-label="Link to cellphone" type="button">
+            <button class="company-header-action-button" aria-label="Link to cellphone" type="button">
                 <svg id="cellphone-icon" viewBox="0 0 24 24" data-d-component="icon" >
                     <path
                         d="M2 5.57143C2 3.59898 3.59898 2 5.57143 2H8.625C9.0287 2 9.39281 
@@ -119,7 +119,7 @@
     </div>
 
     <div class="vehicle-info-section">
-        <label for="">Značka vozidla *</label>
+        <label for="vehicle-info-form">Značka vozidla *</label>
         <div class="vehicle-info-form">
             <select name="" id="manufacturer" placeholder="Vyberte značku" required>
                 <option value="Vyberte ze seznamu">Vyberte ze seznamu</option>
@@ -207,7 +207,7 @@
 
 
     <div class="vehicle-info-section">
-            <label for="">Jméno a příjmení  *</label>
+            <label for="customer-name-form">Jméno a příjmení  *</label>
             <div class="vehicle-info-form">
                 <input type="text" name="customer-name-form" id="customer-name-form" placeholder="Jan Novák" required>
             </div>
@@ -216,7 +216,7 @@
     </div>
 
     <div class="vehicle-info-section">
-            <label for="">E-mail  *</label>
+            <label for="customer-email-form">E-mail  *</label>
             <div class="vehicle-info-form">
                 <input type="email" name="customer-email-form" id="customer-email-form" placeholder="jan@email.cz" required>
             </div>
@@ -224,7 +224,7 @@
     </div>
 
     <div class="vehicle-info-section">
-        <label for="">Telefon  *</label>
+        <label for="customer-tel-form">Telefon  *</label>
         <div class="vehicle-info-form">
             <input type="tel" name="customer-tel-form" id="customer-tel-form" placeholder="+420 123 456 789" required>
         </div>
@@ -233,7 +233,7 @@
     </div>
 
     <div class="vehicle-info-section">
-        <label for="">Poznámka pro servis</label>
+        <label for="customer-note-form">Poznámka pro servis</label>
         <div class="vehicle-info-form">
             <input type="text" name="customer-note-form" id="customer-note-form" placeholder="Máte další požadavky?">
         </div>
@@ -305,17 +305,14 @@
             </p>
 
             <div class="time-date-details">
-                <p id="service-date">
+                <p id="service-date-summary">
                     Nevybrán
                 </p>
 
-                <p id="service-date-time">
+                <p id="service-date-time-summary">
 
                 </p>
             </div>
-            <p id="service-date">
-                <span id="service-date-time"></span>
-            </p>
         </div>
 
         <hr>
@@ -332,7 +329,7 @@
             Včetně DPH
         </p>
 
-        <button id="confirmation-button" class="primary-button" type="button"> Potvrdit rezervaci</button>
+        <button aria-label="confirm-order" id="confirmation-button" class="primary-button" type="button"> Potvrdit rezervaci</button>
 
         <div class="reservation-info">
             <svg 
@@ -362,65 +359,68 @@
                 Rezervace je nezávazná. Platba probíhá až v servisu.  
             </p>
         </div>
-        <p id="form-error" style="color: red; display: none;"></p>
+
+        <p id="submit-error" class="form-errors"></p>
     </div>
     </article>
         </section>
 
         <!-- PopUp Widndow-->
-        <article id="popup-window-section">
-            <div id="reservation-confirmed">
+                <dialog id="popUp">
+                    <div class="modal-content">
+                        <div class="modal-heading">
+                            <svg id="reservation-confirmed-svg" viewBox="0 0 24 24" fill="currentColor" data-d-component="icon" style="color: rgb(21, 128, 61); font-size: 32px;"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM16.0755 7.93219C16.5272 8.25003 16.6356 8.87383 16.3178 9.32549L11.5678 16.0755C11.3931 16.3237 11.1152 16.4792 10.8123 16.4981C10.5093 16.517 10.2142 16.3973 10.0101 16.1727L7.51006 13.4227C7.13855 13.014 7.16867 12.3816 7.57733 12.0101C7.98598 11.6386 8.61843 11.6687 8.98994 12.0773L10.6504 13.9039L14.6822 8.17451C15 7.72284 15.6238 7.61436 16.0755 7.93219Z" fill="currentColor"></path></svg>
+                            <h2>
+                                Rezervace Přijata!
+                            </h2>
 
-                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" data-d-component="icon" style="color: rgb(21, 128, 61); font-size: 32px;"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM16.0755 7.93219C16.5272 8.25003 16.6356 8.87383 16.3178 9.32549L11.5678 16.0755C11.3931 16.3237 11.1152 16.4792 10.8123 16.4981C10.5093 16.517 10.2142 16.3973 10.0101 16.1727L7.51006 13.4227C7.13855 13.014 7.16867 12.3816 7.57733 12.0101C7.98598 11.6386 8.61843 11.6687 8.98994 12.0773L10.6504 13.9039L14.6822 8.17451C15 7.72284 15.6238 7.61436 16.0755 7.93219Z" fill="currentColor"></path></svg>
-                <h2>
-                    Rezervace Přijata!
-                </h2>
+                            <p>
+                                Děkujeme <span id="customer-name"></span>. Vaše rezervace byla úspěšně vytvořena.
+                            </p>
+                        </div>
+                        
+                        <div class="recap-modal">
+                            <label for="">Číslo rezrvace</label>
+                            <p>AF-2026-001</p>
+                            <hr>
+                            <div class="recap-row">
+                                <p>Datum</p>
+                                <p id="order-date-modal"></p>
+                            </div>
 
-                <p>
-                    Děkujeme <span id="customer-name"></span>
-                </p>
+                            <div class="recap-row">
+                                <p>Čas</p>
+                                <p id="order-time-modal"></p>
+                            </div>
 
-                <div>
-                    <label for="">Číslo rezrvace</label>
-                    <p>AF-2026-001</p>
-                    <hr>
-                    <div class="recap-table">
-                        <p>Datum</p>
-                        <p id="order-date-modal"></p>
+                            <div class="recap-row">
+                                <p>Vozidlo</p>
+                                <p id="car-manufacturer"></p>
+                                <p id="car-model"></p>
+                            </div>
+
+                            <div class="recap-row">
+                                <p>SPZ</p><span id="register-plate"></span>
+                            </div>
+
+                            <div class="recap-row">
+                                <p>Doba servisu</p>
+                                <p id="service-duration-modal"></p><span>minut</span>
+                            </div>
+
+                            <hr>
+
+                            <div class="recap-row">
+                                <p>Celková cena</p>
+                                <p id="order-price-modal"></p><span>Kč</span>
+                            </div>
+                        </div>
+                        
+
+                        <button aria-label="new-reservation" type="button" id="new-reservation" class="primary-button">Vytvořit novou rezervaci</button>
                     </div>
-
-                    <div class="recap-table">
-                        <p>Čas</p>
-                        <p id="order-time-modal"></p>
-                    </div>
-
-                    <div class="recap-table">
-                        <p>Vozidlo</p>
-                        <p id="car-manufacturer"></p>
-                        <p id="car-model"></p>
-                    </div>
-
-                    <div class="recap-table">
-                        <p>SPZ</p>
-                        <p id="register-plate"></p>
-                    </div>
-
-                    <div class="recap-table">
-                        <p>Doba servisu</p>
-                        <p id="service-duration-modal"></p>
-                    </div>
-
-                    <div class="recap-table">
-                        <p>Celková cena</p>
-                        <p id="order-price-modal">0</p>
-                    </div>
-
-                    <button type="button" id="new-reservation" class="primary-button">Vytvořit novou rezervaci</button>
-                </div>
-
+                </dialog>
             </div>
-        </article>
-            
     </main>
 
 <!-- Footer-->

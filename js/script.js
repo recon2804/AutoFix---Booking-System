@@ -16,11 +16,12 @@ const customerEmailForm = document.getElementById("customer-email-form")
 const customerPhoneForm = document.getElementById("customer-tel-form")
 const noteForService = document.getElementById("customer-note-form")
 const gdprButton = document.getElementById("gdpr-form")
+const sumbitButtonError = document.getElementById("submit-error")
 
 /* Summarize Card */
 const serviceDuration = document.getElementById("service-duration-time")
 const orderDate = document.getElementById("service-date")
-const orderTime = document.getElementById("service-date-time")
+const orderTime = document.getElementById("service-date-time-summary")
 const orderPrice = document.getElementById("order-suggested-price")
 const orderConfirm = document.getElementById("confirmation-button")
 
@@ -28,7 +29,7 @@ let finallOrderPrice = 0
 let finalDurationTime = 0
 
 /*PopUp window */
-const modalWindow = document.getElementById("popup-window-section")
+const modalWindow = document.getElementById("popUp")
 
 const customerName = document.getElementById("customer-name")
 const orderDateModal = document.getElementById("order-date-modal")
@@ -53,111 +54,3 @@ const emailError =  document.getElementById("email-error")
 const phoneError =  document.getElementById("phone-error")
 const noteError = document.getElementById("note-error")
 const gdprError =  document.getElementById("gdpr-error")
-
-gdprButton.addEventListener("click", () => {
-    const isChecked = gdprButton.dataset.status === "checked";
-    gdprButton.dataset.status = isChecked ? "unchecked" : "checked";
-});
-
-/* Date select */
-serviceDateForm.addEventListener("change", (event) => {
-    orderDate.textContent = event.target.value
-})
-
-
-// === Modal Window === //
-
-/* Modal window controling */
-orderConfirm.addEventListener("click", () => {
-    let isValid = true;
-    const selectedService = serviceContainer.querySelectorAll(".is-selected-service")
-
-    const toDay = new Date()
-    const selectedDay = new Date(serviceDateForm.value)
-    const day = selectedDay.getDay()
-
-    if(selectedService.length === 0) {
-        isValid = false;
-        serviceError.textContent = "Vyberete alespoň jednu službu"
-        return
-    }
-
-    if(carManufacturerForm.value === "Vyberte ze seznamu") {
-        isValid = false;
-        carManufacturerError.textContent = "Vyberete výrobce vašeho vozidla"
-        return
-    }
-
-    const carModelTextLength = carModelForm.value.trim().length
-
-
-    if(carModelTextLength === 0 || carModelTextLength > 51) {
-        isValid = false;
-        carModelError.textContent = "Nepovolený počet znaků 1-50"
-        return
-    }
-
-    if(registerPlateForm.value.length === 0 || registerPlateForm.value.length < 7) {
-        isValid = false;
-        registerPlateError.textContent = "Nepovolený počet znaků 1-8"
-        return
-    }
-
-    if (day === 0 || day === 6) {
-        isValid = false;
-        dateError.textContent = "Nelze vybrat víkenodvý den"
-    }
-
-    if (toDay > selectedDay) {
-        isValid = false;
-        dateError.textContent = "Vyberte prosím budoucí datum"
-    }
-        
-    if(customerNameForm.value.length === 0) {
-        isValid = false;
-        nameError.textContent = "Zadejte vaše jméno"
-    }
-
-    if(customerEmailForm.value.length === 0) {
-        isValid = false;
-        emailError.textContent = "Zadejte váš email"
-    } 
-
-    if(!customerEmailForm.value.includes("@")) {
-        isValid = false;
-        emailError.textContent = "Email musí obsahovat @"
-    }
-
-    if(customerPhoneForm.value.trim().length < 9){
-        isValid = false;
-        phoneError.textContent = " Zadejte vaše telefonní číslo"
-    } 
-
-    if(noteForService.value.trim().length > 500) {
-        isValid = false;
-        noteError.textContent = "Byl překročen maximální limit délky poznámky 500"
-    }
-
-    if(gdprButton.dataset.status === "unchecked") {
-        isValid = false;
-        gdprError.textContent = "Prosím potvrďte seznámení se se souhlasem GDPR"
-    }
-
-    if (isValid) {
-        modalWindow.style.display = "block"
-
-        customerName.textContent = customerNameForm.textContent
-        orderDateModal.textContent = orderDate.textContent
-        orderTimeModal.textContent = orderTime.textContent
-        orderPriceModal.textContent = `${orderPrice.textContent} Kč`
-        vehicleInfoManufacturer.textContent = `${carManufacturerForm.value}`
-        vehicleInfoModel.textContent = `${carModelForm.value}`
-        vehicleRegister.textContent = `${registerPlateForm.value.toUpperCase()}`
-        serviceDurationModal.textContent = `${finalDurationTime} min`
-    }
-})
-
-createNewReservation.addEventListener("click", () => {
-    location.reload()
-})
-

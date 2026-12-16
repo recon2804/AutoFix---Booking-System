@@ -16,8 +16,10 @@ const updateSummary = () => {
 
     if (selectedServices.length === 0) {
         selectedServiceInfo.textContent = "Zatím nebyla vybrána žádná služba"
-        serviceDuration.textContent = "0";
-        orderPrice.textContent = "0"
+        serviceDuration.textContent = 0
+        serviceDurationModal.textContent = 0
+        orderPrice.textContent = 0
+        orderPriceModal.textContent = 0
         return;
     }
 
@@ -38,7 +40,9 @@ const updateSummary = () => {
     }, 0)
 
     serviceDuration.textContent = totalDuration;
+    serviceDurationModal.textContent = totalDuration;
     orderPrice.textContent = totalCost
+    orderPriceModal.textContent = totalCost
 };
 
 const renderServices = () => {
@@ -70,7 +74,7 @@ const renderServices = () => {
         serviceName.textContent = `${service.serviceName}`
 
         const serviceDescribe = document.createElement("p")
-        serviceDescribe.textContent =  `${service.serviceDescribe} ${service.serviceDuration} min`
+        serviceDescribe.textContent = `${service.serviceDescribe} ${service.serviceDuration} min`
 
         const servicePrice = document.createElement("p")
         servicePrice.textContent =  `${service.servicePrice} Kč`
