@@ -1,6 +1,6 @@
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRegex = /^\+?[0-9\s]{9,15}$/;
-const plateRegex = /^[A-Z0-9]{5,8}$/;
+const plateRegex = /^[0-9][A-Z0-9]{2} ?[0-9]{1,8}$/;
 
 const today = new Date();
 const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -62,7 +62,6 @@ const validateForm = () => {
         serviceError.textContent = "";
     }
 
-    // Zavolání samostatné validace data
     if (!validateDate()) {
         isValid = false;
     }
@@ -96,6 +95,7 @@ const validateForm = () => {
         isValid = false;
     } else {
         nameError.textContent = "";
+        customerName.textContent = customerName
     }
 
     if (customerEmail.length < 2) {
@@ -123,7 +123,6 @@ const validateForm = () => {
         noteError.textContent = "";
     }
 
-    // Kontrola přímo přes vlastnost .checked
     if (!gdprButton.checked) {
         gdprError.textContent = "Prosím potvrďte seznámení se se souhlasem GDPR";
         isValid = false;
