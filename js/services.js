@@ -5,7 +5,6 @@ const servicesData = [
     { id: 4, serviceName: "Kontrola brzd", serviceDescribe: "Kontrola brzdového systému", serviceDuration: 30, servicePrice: 690 },
 ];
 
-/* Selected services */
 let selectedServices = [];
 
 const servicesContainer = document.getElementById("services-container");
@@ -16,6 +15,7 @@ const updateSummary = () => {
 
     if (selectedServices.length === 0) {
         serviceError.textContent = "Zatím nebyla vybrána žádná služba";
+        serviceItems.textContent = "Zatím nebyla vybrána žádná služba"
         serviceDuration.textContent = 0;
         serviceDurationModal.textContent = 0;
         orderPrice.textContent = 0;
@@ -27,9 +27,17 @@ const updateSummary = () => {
     selectedServiceInfo.textContent = "";
 
     selectedServices.forEach((item) => {
+        const div = document.createElement("div")
         const p = document.createElement("p");
+        const price = document.createElement("p")
+
+        div.classList.add("selected-service-items")
         p.textContent = item.serviceName;
-        serviceItems.appendChild(p);
+        price.textContent = item.servicePrice;
+
+        serviceItems.appendChild(div);
+        div.appendChild(p)
+        div.appendChild(price)
     });
 
     const totalDuration = selectedServices.reduce((sum, item) => {

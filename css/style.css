@@ -135,6 +135,11 @@ header h3 {
     width: 20px;
 }
 
+input.is-invalid, select.is-invalid {
+    border-color: var(--Error-color);
+    background-color: #fef2f2;
+}
+
 .action-card-button-container {
     display: flex;
     flex-direction: column;
@@ -160,7 +165,7 @@ header h3 {
 }
 
 .form-errors {
-    color: red; 
+    color: var(--Error-color); 
 }
 
 /* Vehicle info sectiom */
@@ -243,6 +248,14 @@ label {
 
 .summarize-card p {
     padding: 8px 16px;
+}
+
+.selected-service-items {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
 }
 
 .reservation-info {

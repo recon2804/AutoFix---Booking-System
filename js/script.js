@@ -65,14 +65,3 @@ const generateReservationNumber = () => {
     return `AF-${currentYear}-${randomDigits}`;
 };
 
-orderConfirm.addEventListener("click", (e) => {
-    e.preventDefault();
-    
-    if (validateForm()) {
-        reservationNumber.textContent = generateReservationNumber();
-        modalWindow.showModal();
-        sumbitButtonError.textContent = "";
-    } else {
-        sumbitButtonError.textContent = "Vyplňte prosím všechna povinná pole";
-    }
-});
